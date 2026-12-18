@@ -1,4 +1,4 @@
-# Architecture proposée
+# Architecture
 
 Godot avec C# est retenu. Architecture hexagonale : le domaine électrique ne dépend ni de Godot, ni de la persistance, ni des missions. Les frontières et noms ci-dessous sont une proposition de conception, pas du code existant.
 
@@ -9,7 +9,8 @@ flowchart TD
     A --> S[Modèle schématique]
     A --> M[Missions et assistance]
     A --> P[Ports de persistance]
-    P -. implémentés par .-> F[Adaptateurs de stockage]
+    F[Adaptateur de stockage JSON] -. implémente .-> P
+    F --> J[System.Text.Json]
     D --> R[Contrat de résolution]
     R -.-> L[Solveur linéaire V1]
     R -.-> N[Solveur adapté aux diodes V2]
@@ -63,7 +64,7 @@ sequenceDiagram
 
 Les erreurs de résolution interrompent la boucle avec diagnostic ; aucun déclenchement fondé sur une valeur inventée. Les protections ne se referment pas automatiquement. Les missions, si validées, utilisent les résultats sans modifier le solveur.
 
-Structure envisagée : src/DomaineElectrique, src/Application, src/ModeleSchematique, src/Infrastructure, src/JeuGodot, tests/. Bibliothèques C# indépendantes de Godot pour les règles métier ; adaptateurs Godot pour scènes, entrées et affichage. Les versions Godot/.NET et des dépendances ainsi que le format de sauvegarde restent à choisir.
+Structure validée : src/SimulateurElectrique.Domaine, src/SimulateurElectrique.Application, src/SimulateurElectrique.Infrastructure, src/SimulateurElectrique.Godot ; tests séparés pour Domaine, Application et Infrastructure. Le modèle schématique reste distinct du modèle électrique. Godot 4.8 stable .NET et SDK 10.0.116 sont retenus ; compilation C# et framework cible à vérifier. Voir ADR 0003 à 0007.
 
 ## Dépendances validées
 
@@ -76,7 +77,15 @@ flowchart TD
     D --> U[UnitsNet]
     I[Adaptateur numérique] --> D
     I --> N[Math.NET Numerics]
+    G --> I
+    G --> F[Adaptateur JSON]
+    F --> A
+    F --> J[System.Text.Json]
     T[Tests NUnit et NSubstitute] --> D
     T --> A
     T --> I
 ```
+
+## Persistance
+
+Le port de persistance appartient à l'application. L'adaptateur JSON utilise des DTO dédiés et un format versionné. Le modèle électrique et les données graphiques sont sauvegardés ; les résultats dérivés sont recalculés au chargement. Voir [ADR 0007](adr/0007-persistance-json.md).

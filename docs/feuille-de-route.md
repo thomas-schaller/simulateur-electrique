@@ -5,7 +5,10 @@ Ordre proposé, sans échéances imposées. Aucun jalon logiciel n'est déclaré
 ## V1 — courant continu stationnaire
 - [x] Choisir Godot + C# et consigner les décisions.
 - [x] Choisir Math.NET Numerics, UnitsNet, NUnit et NSubstitute ([ADR 0002](adr/0002-bibliotheques-csharp.md)).
-- [ ] Confirmer les versions compatibles de Godot .NET, du SDK et des dépendances NuGet.
+- [x] Installer Godot 4.8 stable .NET et vérifier le SDK .NET 10.0.116.
+- [x] Valider organisation, TDD, configuration NuGet/SDK, persistance JSON et branches (ADR 0003 à 0008).
+- [ ] Vérifier la compilation C# Godot, le framework cible et les versions NuGet.
+- [ ] Créer la branche implementation et les fichiers de configuration communs.
 - [ ] Initialiser solution C#, projet Godot .NET, bibliothèques et tests.
 - [ ] Intégrer UnitsNet, développer les invariants physiques, bornes, composants, catalogue et invariants.
 - [ ] Construire topologie, jonctions, fils idéaux/physiques, sources et résistances.
@@ -14,7 +17,7 @@ Ordre proposé, sans échéances imposées. Aucun jalon logiciel n'est déclaré
 - [ ] Ajouter fusibles et disjoncteurs, historique et recalcul.
 - [ ] Ajouter instruments, calibres et mesures invalides.
 - [ ] Construire éditeur Godot sur grille, annotations, alimentation et assistance.
-- [ ] Tester atelier libre et sauvegarde ; confirmer les modes de jeu avant implémentation.
+- [ ] Tester atelier libre et sauvegarde/chargement JSON versionné ; confirmer les modes de jeu avant implémentation.
 - [ ] Si validés : apprentissage guidé, défis et dépannage, validation multi-états.
 - [ ] Recette V1 : tests physiques, fonctionnels et graphiques, documentation des approximations.
 
