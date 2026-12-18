@@ -64,7 +64,7 @@ sequenceDiagram
 
 Les erreurs de résolution interrompent la boucle avec diagnostic ; aucun déclenchement fondé sur une valeur inventée. Les protections ne se referment pas automatiquement. Les missions, si validées, utilisent les résultats sans modifier le solveur.
 
-Structure validée : src/SimulateurElectrique.Domaine, src/SimulateurElectrique.Application, src/SimulateurElectrique.Infrastructure, src/SimulateurElectrique.Godot ; tests séparés pour Domaine, Application et Infrastructure. Le modèle schématique reste distinct du modèle électrique. Godot 4.8 stable .NET et SDK 10.0.116 sont retenus ; compilation C# et framework cible à vérifier. Voir ADR 0003 à 0007.
+Structure validée : src/SimulateurElectrique.Domaine, src/SimulateurElectrique.Application, src/SimulateurElectrique.Infrastructure, src/SimulateurElectrique.Godot ; tests séparés pour Domaine, Application et Infrastructure. Le modèle schématique reste distinct du modèle électrique. Godot 4.8 stable .NET et SDK 10.0.116 sont retenus ; compilation C# et framework cible net10.0 vérifiés. Voir ADR 0003 à 0007.
 
 ## Dépendances validées
 
@@ -89,3 +89,5 @@ flowchart TD
 ## Persistance
 
 Le port de persistance appartient à l'application. L'adaptateur JSON utilise des DTO dédiés et un format versionné. Le modèle électrique et les données graphiques sont sauvegardés ; les résultats dérivés sont recalculés au chargement. Voir [ADR 0007](adr/0007-persistance-json.md).
+
+Versions des packages : voir [ADR 0005](adr/0005-dependances-nuget.md).

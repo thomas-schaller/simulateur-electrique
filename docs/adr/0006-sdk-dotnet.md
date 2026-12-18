@@ -13,4 +13,4 @@ Retenir Godot 4.8 stable édition .NET et le SDK .NET 10.0.116 installé et vér
 
 ## Conséquences
 
-Le framework cible net10.0 et la compilation C# avec Godot restent à vérifier ; la politique précise de roll-forward reste à définir.
+Le framework cible net10.0 est confirmé par le projet généré par Godot (Godot.NET.Sdk/4.8.0). C# 14 est la version par défaut. Le 18 décembre 2026, compilation dans Godot, exécution du script et dotnet build ont réussi sur le projet temporaire TestCSharp. La politique précise de roll-forward reste à définir.

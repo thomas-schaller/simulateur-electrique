@@ -7,7 +7,9 @@ Ordre proposé, sans échéances imposées. Aucun jalon logiciel n'est déclaré
 - [x] Choisir Math.NET Numerics, UnitsNet, NUnit et NSubstitute ([ADR 0002](adr/0002-bibliotheques-csharp.md)).
 - [x] Installer Godot 4.8 stable .NET et vérifier le SDK .NET 10.0.116.
 - [x] Valider organisation, TDD, configuration NuGet/SDK, persistance JSON et branches (ADR 0003 à 0008).
-- [ ] Vérifier la compilation C# Godot, le framework cible et les versions NuGet.
+- [x] Vérifier la compilation C# Godot et le framework cible net10.0.
+- [x] Sélectionner les versions stables NuGet selon les frameworks déclarés.
+- [ ] Vérifier la restauration et l'exécution des tests avec les packages sélectionnés.
 - [ ] Créer la branche implementation et les fichiers de configuration communs.
 - [ ] Initialiser solution C#, projet Godot .NET, bibliothèques et tests.
 - [ ] Intégrer UnitsNet, développer les invariants physiques, bornes, composants, catalogue et invariants.
