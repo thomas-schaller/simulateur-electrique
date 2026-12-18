@@ -4,10 +4,12 @@ Ordre proposé, sans échéances imposées. Aucun jalon logiciel n'est déclaré
 
 ## V1 — courant continu stationnaire
 - [x] Choisir Godot + C# et consigner les décisions.
-- [ ] Initialiser solution C#, projet Godot .NET, bibliothèques et tests ; choisir versions et outils.
-- [ ] Développer grandeurs physiques, unités, bornes, composants, catalogue et invariants.
+- [x] Choisir Math.NET Numerics, UnitsNet, NUnit et NSubstitute ([ADR 0002](adr/0002-bibliotheques-csharp.md)).
+- [ ] Confirmer les versions compatibles de Godot .NET, du SDK et des dépendances NuGet.
+- [ ] Initialiser solution C#, projet Godot .NET, bibliothèques et tests.
+- [ ] Intégrer UnitsNet, développer les invariants physiques, bornes, composants, catalogue et invariants.
 - [ ] Construire topologie, jonctions, fils idéaux/physiques, sources et résistances.
-- [ ] Résoudre circuits linéaires : série, parallèle, mailles, sources multiples, circuits flottants, contraintes incompatibles et courants indéterminés.
+- [ ] Intégrer Math.NET Numerics derrière le port de résolution et résoudre les circuits linéaires : série, parallèle, mailles, sources multiples, circuits flottants, contraintes incompatibles et courants indéterminés.
 - [ ] Ajouter commandes, rhéostat, lampe, diagnostics et limites.
 - [ ] Ajouter fusibles et disjoncteurs, historique et recalcul.
 - [ ] Ajouter instruments, calibres et mesures invalides.

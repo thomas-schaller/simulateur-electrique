@@ -63,4 +63,20 @@ sequenceDiagram
 
 Les erreurs de résolution interrompent la boucle avec diagnostic ; aucun déclenchement fondé sur une valeur inventée. Les protections ne se referment pas automatiquement. Les missions, si validées, utilisent les résultats sans modifier le solveur.
 
-Structure envisagée : src/DomaineElectrique, src/Application, src/ModeleSchematique, src/Infrastructure, src/JeuGodot, tests/. Bibliothèques C# indépendantes de Godot pour les règles métier ; adaptateurs Godot pour scènes, entrées et affichage. Versions Godot/.NET, bibliothèque numérique, framework de tests et format de sauvegarde restent à choisir.
+Structure envisagée : src/DomaineElectrique, src/Application, src/ModeleSchematique, src/Infrastructure, src/JeuGodot, tests/. Bibliothèques C# indépendantes de Godot pour les règles métier ; adaptateurs Godot pour scènes, entrées et affichage. Les versions Godot/.NET et des dépendances ainsi que le format de sauvegarde restent à choisir.
+
+## Dépendances validées
+
+UnitsNet est utilisé directement dans le domaine pour les grandeurs physiques et conversions ; les invariants électriques restent propres au domaine. Math.NET Numerics est encapsulé dans un adaptateur derrière un port de résolution numérique. NUnit et NSubstitute sont réservés aux projets de tests. Les identifiants externes restent inchangés. Voir [ADR 0002](adr/0002-bibliotheques-csharp.md).
+
+```mermaid
+flowchart TD
+    G[Interface Godot] --> A[Application]
+    A --> D[Domaine électrique]
+    D --> U[UnitsNet]
+    I[Adaptateur numérique] --> D
+    I --> N[Math.NET Numerics]
+    T[Tests NUnit et NSubstitute] --> D
+    T --> A
+    T --> I
+```
