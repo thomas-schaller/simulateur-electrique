@@ -1,0 +1,26 @@
+# Feuille de route
+
+Ordre proposé, sans échéances imposées. Aucun jalon logiciel n'est déclaré terminé.
+
+## V1 — courant continu stationnaire
+- [x] Choisir Godot + C# et consigner les décisions.
+- [ ] Initialiser solution C#, projet Godot .NET, bibliothèques et tests ; choisir versions et outils.
+- [ ] Développer grandeurs physiques, unités, bornes, composants, catalogue et invariants.
+- [ ] Construire topologie, jonctions, fils idéaux/physiques, sources et résistances.
+- [ ] Résoudre circuits linéaires : série, parallèle, mailles, sources multiples, circuits flottants, contraintes incompatibles et courants indéterminés.
+- [ ] Ajouter commandes, rhéostat, lampe, diagnostics et limites.
+- [ ] Ajouter fusibles et disjoncteurs, historique et recalcul.
+- [ ] Ajouter instruments, calibres et mesures invalides.
+- [ ] Construire éditeur Godot sur grille, annotations, alimentation et assistance.
+- [ ] Tester atelier libre et sauvegarde ; confirmer les modes de jeu avant implémentation.
+- [ ] Si validés : apprentissage guidé, défis et dépannage, validation multi-états.
+- [ ] Recette V1 : tests physiques, fonctionnels et graphiques, documentation des approximations.
+
+## V2 — obligatoire
+- [ ] Choisir modèle de diode (par morceaux ou exponentiel).
+- [ ] Étendre solveur, gérer convergence et échecs.
+- [ ] Implémenter diodes et LED, polarité, limites et luminosité.
+- [ ] Tests de non-régression V1 et exercices adaptés.
+
+## Versions ultérieures — ordre à définir
+Potentiomètres, relais, moteurs et autres composants ; régime transitoire et alternatif ; protections différentielles et terre ; représentation physique des bâtiments, cheminements à l'échelle, stock, budget, installation et rénovation. Détérioration et thermique à réévaluer.
